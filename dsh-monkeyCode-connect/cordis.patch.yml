@@ -1,0 +1,6 @@
+# Register the MonkeyCode provider without changing the profile's default model.
+# The plugin reuses the locally signed-in MonkeyCode desktop app's model
+# configuration and signing secret; no separate login flow is started.
+- insert:
+    - id: dsh-monkeycode-connect
+      name: dsh-monkeycode-connect

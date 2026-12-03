@@ -1,0 +1,36 @@
+{
+  "name": "dsh-codearts-connect",
+  "displayName": "DSH CodeArts Connect",
+  "description": "把本机已登录的华为云码道 CodeArts 模型接入 DeepSeek Harness：从运行中的 CodeArts 内核读取登录凭据与模型目录，经本地签名代理调用华为云 OpenAI 兼容网关，支持流式与工具调用。",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "_kernel-check.mjs",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "icon": "icon.svg",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.0.1 <5.0.0",
+    "@deepseek-ai/dsh-llm": ">=0.1.7-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-llm-pi-ai": ">=0.1.7-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-settings": ">=0.1.7-rc.1 <0.3.0-0",
+    "@earendil-works/pi-ai": ">=0.85.0 <2.0.0"
+  }
+}

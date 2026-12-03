@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Qwen Work connect",
+    "description": "Connects locally signed-in Qwen Work (千问办公) models to the DeepSeek Harness model picker. Reads the app's encrypted local sign-in, mints a MaaS access key from the Qwen Work gateway, and forwards model calls through a local proxy with streaming and tool calling."
+  }
+}

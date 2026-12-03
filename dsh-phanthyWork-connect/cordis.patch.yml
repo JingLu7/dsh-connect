@@ -1,0 +1,6 @@
+# Register the PhanthyWork provider without changing the profile's default model.
+# The bundle delegates every inference request to the official Phanthy Code
+# headless server launched by the PhanthyWork desktop app (see README.md).
+- insert:
+    - id: dsh-phanthywork-connect
+      name: dsh-phanthywork-connect

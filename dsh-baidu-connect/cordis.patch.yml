@@ -1,0 +1,6 @@
+# Register the Baidu DuMate provider without changing the profile's default
+# model. The plugin reuses the locally signed-in DuMate desktop app's
+# OpenAI-compatible proxy; no separate OAuth flow is started.
+- insert:
+    - id: dsh-baidu-connect
+      name: dsh-baidu-connect

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "PhanthyWork 连接",
+    "description": "把本机已登录的 PhanthyWork 模型接入 DeepSeek Harness 的模型选择器：DSH 只调用桌面应用启动的官方 Phanthy Code 本地服务的 session API，上游推理由官方客户端执行，支持渐进式流式输出。注意：这是依赖官方客户端本地运行态的内部接口，并非厂商文档化的第三方授权 API；详情见 README。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Meoo connect",
+    "description": "Connects Meoo's official Agent Open API to the DeepSeek Harness model picker. Uses a meoo_ak_ key created in Meoo settings, calls the vendor-documented https://meoo.com/open/v1 endpoints to start Agent Runs, and maps SSE deltas to a streaming reply."
+  }
+}

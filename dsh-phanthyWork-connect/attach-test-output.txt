@@ -1,0 +1,8 @@
+﻿TEST_AT=2026-12-03T11:44:11.4935476+08:00
+METHOD=official_cli_run_attach
+CLI=phanthy-codeo
+ATTACH_PORT=46938
+EXITCODE=0
+=== OUTPUT (redacted) ===
+{"type":"step_start","timestamp":1796269451217,"sessionID":"ses_dc5ff68c7ffeqK5a1IhGAx7Dcz","part":{"id":"prt_23a00a7bf001fFlj1BxKRc1NyJ","messageID":"msg_23a009939001sNGX4pItXRAgGZ","sessionID":"ses_dc5ff68c7ffeqK5a1IhGAx7Dcz","type":"step-start"}}
+

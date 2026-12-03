@@ -1,0 +1,12 @@
+{
+  "experiment": "OFFLINE-QUARANTINE-001",
+  "startedAt": "2026-12-03T03:14:50.748Z",
+  "finishedAt": "2026-12-03T03:14:50.758Z",
+  "result": "PASS",
+  "method": "Execute extracted apply function in isolated VM with forbidden operations stubbed",
+  "contextAccesses": 0,
+  "blockedCalls": 0,
+  "phanthyHttpRequests": 0,
+  "retries": 0,
+  "limitation": "Checks quarantined entry only, not provider/inference correctness or current account health"
+}

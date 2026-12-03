@@ -1,0 +1,6 @@
+# Register the Qwen Work provider without changing the profile's default model.
+# The plugin reuses the locally signed-in Qwen Work desktop app's credentials;
+# no separate login flow is started.
+- insert:
+    - id: dsh-qwenwork-connect
+      name: dsh-qwenwork-connect

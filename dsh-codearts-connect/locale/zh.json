@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "码道 CodeArts 连接",
+    "description": "把本机已登录的华为云码道 CodeArts 模型接入 DeepSeek Harness 的模型选择器。从运行中的 CodeArts 内核读取登录凭据与模型目录，经本地签名代理调用华为云 OpenAI 兼容网关，支持流式输出与工具调用。"
+  }
+}

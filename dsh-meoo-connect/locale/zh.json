@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Meoo 连接",
+    "description": "把秒悟 Meoo 的官方 Agent Open API 接入 DeepSeek Harness 的模型选择器。使用你在 Meoo「设置 → API 密钥」创建的 meoo_ak_ 密钥，通过厂商公开的 https://meoo.com/open/v1 接口发起 Agent Run，并把 SSE 增量映射为流式回复。"
+  }
+}

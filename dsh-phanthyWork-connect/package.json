@@ -1,0 +1,42 @@
+{
+  "name": "dsh-phanthywork-connect",
+  "displayName": "DSH PhanthyWork Connect",
+  "description": "通过官方 Phanthy Code 客户端把已登录的 PhanthyWork 模型接入 DeepSeek Harness：插件只与桌面应用自身启动的官方本地服务通信，由官方客户端完成鉴权与凭据刷新，不直接请求上游网关，支持流式输出。",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./bridge.mjs": "./bridge.mjs",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./docs/*": "./docs/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "bridge.mjs",
+    "desktop-target.ps1",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "README.en.md",
+    "e2e-check.mjs"
+  ],
+  "icon": "icon.svg",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.0.1 <5.0.0",
+    "@deepseek-ai/dsh-llm": ">=0.1.7-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-llm-pi-ai": ">=0.1.7-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-settings": ">=0.1.7-rc.1 <0.3.0-0",
+    "@earendil-works/pi-ai": ">=0.85.0 <2.0.0"
+  }
+}

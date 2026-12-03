@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <rect width="640" height="300" fill="none"/>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0L8 3L0 6Z" fill="#2B4B8F"/>
+    </marker>
+    <linearGradient id="official" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2B4B8F"/>
+      <stop offset="1" stop-color="#5B7FC7"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#5B7FC7" stroke-width="3" fill="#EAF0FB">
+    <rect x="40" y="112" width="128" height="76" rx="14"/>
+    <rect x="256" y="112" width="128" height="76" rx="14"/>
+    <rect x="472" y="112" width="128" height="76" rx="14" fill="url(#official)" stroke="#2B4B8F"/>
+  </g>
+  <g fill="#2B4B8F">
+    <circle cx="104" cy="150" r="16"/>
+    <rect x="286" y="136" width="68" height="28" rx="6"/>
+    <path d="M536 132l18 18-18 18-18-18z"/>
+  </g>
+  <g fill="none" stroke="#2B4B8F" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M168 150h88"/>
+    <path d="M384 150h88"/>
+    <path d="M536 112V56H232v56" stroke-dasharray="7 7"/>
+  </g>
+  <g fill="none" stroke="#5B7FC7" stroke-width="2">
+    <path d="M104 188v34h432v-34" marker-end="url(#arrow)"/>
+  </g>
+  <g fill="#5B7FC7">
+    <circle cx="320" cy="222" r="4"/>
+    <circle cx="344" cy="222" r="4"/>
+    <circle cx="368" cy="222" r="4"/>
+  </g>
+</svg>

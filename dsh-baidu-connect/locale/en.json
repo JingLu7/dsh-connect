@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Baidu DuMate connect",
+    "description": "Connects locally installed Baidu DuMate models through its OpenAI-compatible proxy to the DeepSeek Harness model picker. Reads the signed-in app's local proxy address and model catalog."
+  }
+}

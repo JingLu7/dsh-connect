@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "CodeArts connect",
+    "description": "Connects locally signed-in Huawei Cloud CodeArts models to the DeepSeek Harness model picker. Reads credentials and the model catalog from the running CodeArts kernel and calls the Huawei Cloud OpenAI-compatible gateway through a local signing proxy, with streaming and tool calling."
+  }
+}

@@ -1,0 +1,6 @@
+# Register the Meoo provider without changing the profile's default model.
+# The plugin talks only to Meoo's documented Open API (https://meoo.com/open/v1)
+# using a user API Key. It never uses private or unofficial endpoints.
+- insert:
+    - id: dsh-meoo-connect
+      name: dsh-meoo-connect

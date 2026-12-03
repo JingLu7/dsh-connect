@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "PhanthyWork connect",
+    "description": "Connects locally signed-in PhanthyWork models to the DeepSeek Harness model picker: DSH only calls the local session API of the official Phanthy Code headless server launched by the desktop app, while the official client performs upstream inference. Progressive streaming is supported. Note: this relies on the official client's internal local API, not a vendor-documented third-party integration; see README for details.",
+    "detail": "docs/DETAIL.en.md"
+  }
+}

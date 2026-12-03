@@ -1,0 +1,24 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Local runtime state, caches and logs (never commit credentials)
+.dsh/
+*.log
+*.tmp
+.codegraph/
+.env
+.env.*
+!.env.example
+
+# Windows Credential / token caches
+*credential*
+*.dat

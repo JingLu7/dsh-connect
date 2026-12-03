@@ -1,0 +1,35 @@
+{
+  "name": "dsh-meoo-connect",
+  "displayName": "DSH Meoo Connect",
+  "description": "把秒悟 Meoo 的官方 Agent Open API 接入 DeepSeek Harness：使用 Meoo 用户 API Key 通过受支持的 https://meoo.com/open/v1 接口发起 Agent Run，并把 SSE 增量映射为流式回复。不使用任何非官方客户端或私有接口。",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "icon": "icon.svg",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.0.1 <5.0.0",
+    "@deepseek-ai/dsh-llm": ">=0.1.7-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-llm-pi-ai": ">=0.1.7-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-settings": ">=0.1.7-rc.1 <0.3.0-0",
+    "@earendil-works/pi-ai": ">=0.85.0 <2.0.0"
+  }
+}

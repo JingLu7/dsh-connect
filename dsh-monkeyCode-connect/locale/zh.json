@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "MonkeyCode 连接",
+    "description": "把本机已登录的 MonkeyCode（长亭百智）模型接入 DeepSeek Harness 的模型选择器。读取应用本地模型配置，经本地代理为 MonkeyCode 网关附加请求签名，同时支持 Anthropic 与 OpenAI Responses 两种协议，含流式输出与工具调用。"
+  }
+}

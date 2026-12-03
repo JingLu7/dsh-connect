@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "百度搭子连接",
+    "description": "把本机已登录的百度搭子（DuMate）模型通过本地 OpenAI 兼容代理接入 DeepSeek Harness 的模型选择器，自动读取本地代理地址与模型目录。"
+  }
+}

@@ -1,0 +1,26 @@
+﻿=== DSH PhanthyWork Connect — end-to-end proxy test ===
+time=2026-12-03T04:39:24.611Z
+  PASS: official desktop server discovered
+  PASS: target is a loopback URL
+  PASS: attach credentials present (value hidden)
+  target=http://127.0.0.1:46938 source=desktop-serve
+  PASS: official model catalog non-empty (18)
+  PASS: catalog source is official CLI, not offline fallback
+  local proxy=http://127.0.0.1:33355/v1
+  PASS: GET /models returns model list
+--- non-stream request ---
+  PASS: non-stream HTTP 200 (200)
+  PASS: real model reply received: "\n\nOK"
+  PASS: finish_reason=stop
+--- stream request ---
+  PASS: stream HTTP 200 (200)
+  PASS: content-type is SSE
+  PASS: SSE stream has assistant role chunk
+  PASS: role chunk arrives before any content (progressive headers)
+  PASS: SSE stream ends with [DONE]
+  PASS: SSE stream reports finish_reason=stop
+  PASS: streamed real model reply: "\n\n1\n2\n3\n4\n5\nOK"
+  PASS: first SSE byte arrives promptly (not buffered to completion): 5ms
+  info: first_byte=5ms keepalive_seen=true reply_len=14
+=== ALL TESTS PASSED ===
+

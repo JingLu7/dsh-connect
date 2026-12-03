@@ -1,0 +1,6 @@
+# Register the CodeArts provider without changing the profile's default model.
+# The plugin reuses the locally signed-in CodeArts desktop app's credentials;
+# no separate login flow is started.
+- insert:
+    - id: dsh-codearts-connect
+      name: dsh-codearts-connect

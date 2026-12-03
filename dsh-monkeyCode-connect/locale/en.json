@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "MonkeyCode connect",
+    "description": "Connects locally signed-in MonkeyCode models to the DeepSeek Harness model picker. Reads the app's model configuration, signs requests for MonkeyCode's gateway through a local proxy, and supports both the Anthropic and OpenAI Responses protocols with streaming and tool calling."
+  }
+}
