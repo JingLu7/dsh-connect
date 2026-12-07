@@ -2,7 +2,7 @@
   "name": "dsh-codearts-connect",
   "displayName": "DSH CodeArts Connect",
   "description": "把本机已登录的华为云码道 CodeArts 模型接入 DeepSeek Harness：从运行中的 CodeArts 内核读取登录凭据与模型目录，经本地签名代理调用华为云 OpenAI 兼容网关，支持流式与工具调用。",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "main": "index.js",

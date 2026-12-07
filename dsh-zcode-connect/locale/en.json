@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "ZCode connect",
+    "description": "Connects locally signed-in ZCode (GLM Coding Plan) models to DeepSeek Harness. Drives ZCode's own official CLI via app-server stdio NDJSON RPC so the official client issues the model request; exposes an OpenAI-compatible local proxy with zero-network startup and no retries."
+  }
+}

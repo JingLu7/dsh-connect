@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "千问 Go 连接",
+    "description": "把本机已登录的千问网页客户端接入 DeepSeek Harness。通过 browser-skill 驱动官方网页会话（快速 / 千问Go!），由官方页面自己完成签名与请求。仅文本对话，不支持 DSH 本地工具调用。"
+  }
+}

@@ -1,0 +1,5 @@
+# Register the Qwen Go provider. It drives the user's own logged-in Qwen web
+# client through browser-skill (bsk); the official page performs signing.
+- insert:
+    - id: dsh-qwengo-connect
+      name: dsh-qwengo-connect

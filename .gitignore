@@ -22,3 +22,18 @@ yarn-error.log*
 # Windows Credential / token caches
 *credential*
 *.dat
+
+# MITM sniffing artifacts and private keys (never commit)
+**/_mitm/
+**/_proxy-capture.log
+**/_proxy-original.txt
+**/_proxy-pid.txt
+*.key
+*.p12
+*.pfx
+
+# Local session privacy index (auto-generated, personal session titles)
+docs/_sessions/
+
+# Third-party repo clone kept locally only (see docs README for upstream URL)
+docs/dsh-connect-workbuddy/source/

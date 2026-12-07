@@ -7,6 +7,7 @@ import { Readable } from "node:stream";
 
 import { createProvider } from "@earendil-works/pi-ai";
 import { openAICompletionsApi } from "@earendil-works/pi-ai/api/openai-completions.lazy";
+import { resolveImageAttachmentAccess } from "@deepseek-ai/dsh-llm";
 import { PiAiAdapter } from "@deepseek-ai/dsh-llm-pi-ai";
 
 export const name = "dsh-qwenwork-connect";
@@ -298,7 +299,7 @@ function buildProvider(baseUrl) {
 	};
 }
 
-function buildAdapter(getProvider) {
+function buildAdapter(ctx, getProvider) {
 	return new PiAiAdapter({
 		profiles: () => new Map([[PROVIDER, {
 			provider: PROVIDER,
@@ -310,7 +311,18 @@ function buildAdapter(getProvider) {
 			piProvider: getProvider()
 		}]]),
 		auth: INERT_AUTH,
-		resolveApiKey: async () => "local"
+		resolveApiKey: async () => "local",
+		// Several Qwen Work models advertise image input, so the pi-ai conversion
+		// path needs the harness's durable attachment service. Without it, any
+		// request whose history already carries an image (e.g. after switching to a
+		// qwenwork model inside a conversation that has images) fails before
+		// dispatch with "pi-ai image input requires the durable attachment service".
+		resolveAttachments: () => ctx.get("attachments"),
+		resolveImageAccess: (attachments, ref) => resolveImageAttachmentAccess(
+			attachments,
+			(hostPath) => ctx.get("fs")?.processPathFromHostPath(hostPath),
+			ref
+		)
 	});
 }
 //#endregion
@@ -320,7 +332,7 @@ export function apply(ctx) {
 	let provider = buildProvider("http://127.0.0.1:0/v1");
 	let proxy;
 
-	const releaseAdapter = ctx.llm.registerAdapter([PROVIDER], buildAdapter(() => provider));
+	const releaseAdapter = ctx.llm.registerAdapter([PROVIDER], buildAdapter(ctx, () => provider));
 	const releaseDirectory = ctx.llm.registerConfigurableProviders([{
 		provider: PROVIDER,
 		displayName: DISPLAY_NAME,

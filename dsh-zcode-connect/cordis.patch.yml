@@ -1,0 +1,5 @@
+# Register the ZCode provider without changing the profile's default model.
+# Reuses the locally signed-in ZCode desktop app's encrypted credentials.
+- insert:
+    - id: dsh-zcode-connect
+      name: dsh-zcode-connect

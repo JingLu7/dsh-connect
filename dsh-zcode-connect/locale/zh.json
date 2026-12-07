@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "ZCode 连接",
+    "description": "把本机已登录的 ZCode（GLM Coding Plan）模型接入 DeepSeek Harness。驱动 ZCode 自带官方 CLI（app-server --stdio，NDJSON 双向 RPC）由官方进程发起模型请求，本地代理提供 OpenAI 兼容接口；启动零网络、单次请求不重试、凭据不写入日志。"
+  }
+}

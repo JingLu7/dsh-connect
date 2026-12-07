@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Qwen Go connect",
+    "description": "Connects the locally signed-in Qwen web client to DeepSeek Harness. Drives the official web session (Fast / QwenGo!) through browser-skill so the page itself signs requests. Text-only chat; DSH local tools are not available."
+  }
+}

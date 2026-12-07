@@ -230,6 +230,33 @@ function upstreamErrorMessage(status, text) {
 	return `codearts-connect proxy: upstream ${status}: ${message}${hint ? `\n${hint.hint}` : ""}`;
 }
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// DSH 自身的并发请交给这里排队：账号只有 3 个流式会话槽，且客户端自身也可能占 1~2 个。
+// 默认最多 2 路上游并发，给 CodeArts 客户端留出余量；遇到配额错误则退避重试，不直接把回合判死。
+const UPSTREAM_MAX_CONCURRENT = 2;
+const QUOTA_RETRY_ATTEMPTS = 12;
+const QUOTA_RETRY_BASE_MS = 1500;
+const QUOTA_RETRY_MAX_MS = 12_000;
+
+let activeUpstream = 0;
+const upstreamWaiters = [];
+
+function acquireUpstreamSlot() {
+	if (activeUpstream < UPSTREAM_MAX_CONCURRENT) {
+		activeUpstream++;
+		return Promise.resolve();
+	}
+	console.info(`${LOG_PREFIX} upstream slot busy (${activeUpstream}/${UPSTREAM_MAX_CONCURRENT}), request queued`);
+	return new Promise((resolve) => upstreamWaiters.push(resolve));
+}
+
+function releaseUpstreamSlot() {
+	const next = upstreamWaiters.shift();
+	if (next) { next(); return; } // 槽位直接移交给排队者，不递减
+	activeUpstream = Math.max(0, activeUpstream - 1);
+}
+
 function startSigningProxy() {
 	const server = createServer(async (req, res) => {
 		// 客户端断开时中止上游请求：避免这里继续读流、让网关的并发会话槽被占住
@@ -253,32 +280,48 @@ function startSigningProxy() {
 			for await (const chunk of req) chunks.push(chunk);
 			const body = Buffer.concat(chunks).toString("utf8");
 
-			let creds = await getCredentials(false);
-			const target = creds.base + "/chat/completions";
-			const doFetch = (c) => fetch(target, {
-				method: "POST",
-				headers: signHeaders({ method: "POST", url: target, body, ak: c.ak, sk: c.sk, securityToken: c.token }),
-				body,
-				signal: ac.signal
-			});
-			let upstream = await doFetch(creds);
-			if (upstream.status === 401 || upstream.status === 403) {
-				void upstream.body?.cancel().catch(() => {});
-				creds = await getCredentials(true);
-				upstream = await doFetch(creds);
+			await acquireUpstreamSlot();
+			try {
+				let upstream;
+				for (let attempt = 1; ; attempt++) {
+					let creds = await getCredentials(false);
+					const target = creds.base + "/chat/completions";
+					const doFetch = (c) => fetch(target, {
+						method: "POST",
+						headers: signHeaders({ method: "POST", url: target, body, ak: c.ak, sk: c.sk, securityToken: c.token }),
+						body,
+						signal: ac.signal
+					});
+					upstream = await doFetch(creds);
+					if (upstream.status === 401 || upstream.status === 403) {
+						void upstream.body?.cancel().catch(() => {});
+						creds = await getCredentials(true);
+						upstream = await doFetch(creds);
+					}
+					if (upstream.status >= 400) {
+						const text = await upstream.text().catch(() => "");
+						if (/TM\.00001041/.test(text) && attempt < QUOTA_RETRY_ATTEMPTS) {
+							const delay = Math.min(QUOTA_RETRY_BASE_MS * 2 ** (attempt - 1), QUOTA_RETRY_MAX_MS);
+							console.warn(`${LOG_PREFIX} quota busy (attempt ${attempt}/${QUOTA_RETRY_ATTEMPTS}), retrying in ${delay}ms`);
+							await sleep(delay);
+							if (ac.signal.aborted) return;
+							continue;
+						}
+						if (!res.headersSent) res.writeHead(upstream.status, { "content-type": "application/json" });
+						res.end(JSON.stringify({ error: { message: upstreamErrorMessage(upstream.status, text) } }));
+						return;
+					}
+					break;
+				}
+				res.writeHead(upstream.status, { "content-type": upstream.headers.get("content-type") || "application/json" });
+				if (!upstream.body) { res.end(); return; }
+				const source = Readable.fromWeb(upstream.body);
+				// 客户端断开/上游重置时的 AbortError 属预期，吞掉以免变成未处理的 error 事件
+				source.on("error", () => {});
+				await pipeline(source, res);
+			} finally {
+				releaseUpstreamSlot();
 			}
-			if (upstream.status >= 400) {
-				const text = await upstream.text().catch(() => "");
-				if (!res.headersSent) res.writeHead(upstream.status, { "content-type": "application/json" });
-				res.end(JSON.stringify({ error: { message: upstreamErrorMessage(upstream.status, text) } }));
-				return;
-			}
-			res.writeHead(upstream.status, { "content-type": upstream.headers.get("content-type") || "application/json" });
-			if (!upstream.body) { res.end(); return; }
-			const source = Readable.fromWeb(upstream.body);
-			// 客户端断开/上游重置时的 AbortError 属预期，吞掉以免变成未处理的 error 事件
-			source.on("error", () => {});
-			await pipeline(source, res);
 		} catch (error) {
 			abortUpstream();
 			// 响应头已发出（流式进行中）：只能断开，不能追加 JSON
